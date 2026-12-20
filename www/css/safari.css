@@ -1,0 +1,588 @@
+/* ==========================================================================
+   macOS Móvil · Apps: base común y Safari (página de inicio + barra lateral)
+   ========================================================================== */
+
+.app {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  color: #fff;
+  font-size: 14px;
+}
+
+/* ---------- Safari: contenedor ---------- */
+.safari {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  overflow: hidden;
+  background: #161a28;
+  font-size: 13px;
+}
+
+/* ---------- Barra lateral (en el celular es un panel deslizable) ---------- */
+.safari__sidebar {
+  position: absolute;
+  z-index: 6;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: min(268px, 82%);
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  background: linear-gradient(180deg, rgba(64, 68, 86, 0.97) 0%, rgba(44, 47, 63, 0.98) 100%);
+  border-right: 1px solid rgba(0, 0, 0, 0.34);
+  box-shadow: 18px 0 44px rgba(0, 3, 22, 0.5);
+  transform: translateX(-104%);
+  transition: transform 0.28s var(--ease-out);
+  overflow-y: auto;
+}
+
+.safari.is-sidebar-open .safari__sidebar { transform: none; }
+
+.safari__scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  padding: 0;
+  border: 0;
+  background: rgba(3, 6, 20, 0.44);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+
+.safari.is-sidebar-open .safari__scrim {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.safari .sidebar__top {
+  height: 40px;
+  flex: none;
+  display: flex;
+  align-items: center;
+  padding: 0 16px;
+}
+
+.safari .sidebar__tabs {
+  flex: none;
+  margin: 0 12px 8px;
+  padding: 3px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2px;
+  border-radius: 9px;
+  background: rgba(0, 0, 0, 0.24);
+  box-shadow: inset 0 0.5px 1px rgba(0, 0, 0, 0.3), 0 0.5px 0 rgba(255, 255, 255, 0.06);
+}
+
+.safari .side-tab {
+  height: 26px;
+  display: grid;
+  place-items: center;
+  border-radius: 6.5px;
+  color: rgba(255, 255, 255, 0.52);
+}
+
+.safari .side-tab svg { width: 16px; height: 16px; }
+
+.safari .side-tab.is-active {
+  background: rgba(255, 255, 255, 0.17);
+  color: #fff;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25), inset 0 0.5px 0 rgba(255, 255, 255, 0.16);
+}
+
+.safari .sidebar__title {
+  margin: 12px 20px 6px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.46);
+  letter-spacing: 0.015em;
+}
+
+.safari .side-list {
+  list-style: none;
+  margin: 0;
+  padding: 0 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.safari .side-list li {
+  height: 34px;
+  padding: 0;
+  border-radius: 6px;
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 13px;
+  font-weight: 450;
+}
+
+.safari .side-list li > a {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  height: 100%;
+  padding: 0 12px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.safari .side-list li:active,
+.safari .side-list li.is-selected { background: rgba(255, 255, 255, 0.14); color: #fff; }
+
+.safari .side-list--reading li { font-size: 12.5px; color: rgba(255, 255, 255, 0.82); }
+
+.safari .mini {
+  width: 18px;
+  height: 18px;
+  border-radius: 5px;
+  flex: none;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1;
+  box-shadow: 0 0.5px 1px rgba(0, 0, 0, 0.25);
+}
+
+.safari .mini svg { display: block; }
+.safari .mini--apple { background: linear-gradient(180deg, #3b3c42, #16171b); }
+.safari .mini--apple svg { width: 10px; height: 12px; }
+.safari .mini--icloud { background: linear-gradient(180deg, #42a8ff, #0b6cff); }
+.safari .mini--icloud svg { width: 13px; height: 13px; }
+.safari .mini--google { background: #fff; }
+.safari .glyph { font-weight: 800; line-height: 1; display: inline-block; }
+
+.safari .glyph--google {
+  font-size: 12px;
+  background: conic-gradient(from -45deg, #4285f4 0 25%, #34a853 0 50%, #fbbc05 0 75%, #ea4335 0 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.safari .mini--youtube { background: #fff; }
+.safari .mini--youtube svg { width: 16px; height: 16px; }
+.safari .mini--wiki { background: #fff; font-family: Georgia, "Times New Roman", serif; color: #111; font-size: 12px; }
+.safari .mini--github { background: linear-gradient(180deg, #3b404c, #15171d); }
+.safari .mini--github svg { width: 12px; height: 12px; }
+.safari .mini--x { background: #07080a; color: #fff; font-size: 11px; letter-spacing: -0.02em; }
+.safari .mini--doc { background: rgba(255, 255, 255, 0.14); color: rgba(255, 255, 255, 0.75); }
+.safari .mini--doc svg { width: 11px; height: 11px; }
+
+.safari .side-privacy {
+  margin: auto 10px 12px;
+  padding: 11px 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-radius: 11px;
+  background: rgba(255, 255, 255, 0.07);
+  box-shadow: inset 0 0 0 0.5px rgba(255, 255, 255, 0.09);
+}
+
+.safari .side-privacy__icon {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  background: rgba(48, 209, 88, 0.18);
+  color: #43e16d;
+}
+
+.safari .side-privacy__icon svg { width: 17px; height: 17px; }
+.safari .side-privacy strong { display: block; font-size: 12px; font-weight: 600; color: #fff; }
+.safari .side-privacy span { display: block; margin-top: 1px; font-size: 11px; color: rgba(255, 255, 255, 0.55); }
+
+/* ---------- Columna principal ---------- */
+.safari .main-col {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  background: #161a28;
+}
+
+.safari .toolbar {
+  flex: none;
+  height: 46px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0 7px;
+  background: linear-gradient(180deg, rgba(62, 66, 84, 0.94) 0%, rgba(48, 52, 68, 0.94) 100%);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.32);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+.safari .toolbar__left,
+.safari .toolbar__right {
+  display: flex;
+  align-items: center;
+  gap: 1px;
+  flex: none;
+}
+
+.safari .tb-btn {
+  width: 31px;
+  height: 31px;
+  display: grid;
+  place-items: center;
+  flex: none;
+  padding: 0;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.86);
+  cursor: pointer;
+  transition: background 0.12s ease;
+}
+
+.safari .tb-btn svg { width: 19px; height: 19px; }
+.safari .tb-btn.is-dim { color: rgba(255, 255, 255, 0.28); }
+.safari .tb-btn:active { background: rgba(255, 255, 255, 0.16); }
+.safari .tb-btn--hide-sm { display: none; }
+.safari .tb-btn--reload { width: 27px; height: 27px; }
+.safari .tb-btn--reload svg { width: 16px; height: 16px; }
+.safari .tb-btn.is-spinning svg { animation: spin 0.7s linear infinite; }
+
+.safari .addressbar {
+  flex: 1 1 auto;
+  min-width: 0;
+  max-width: 480px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  height: 34px;
+  padding: 0 2px 0 9px;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.085);
+  box-shadow: inset 0 0 0 0.5px rgba(255, 255, 255, 0.1), inset 0 1px 1px rgba(0, 0, 0, 0.14);
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.safari .addressbar > svg { width: 15px; height: 15px; flex: none; }
+
+.safari .addressbar__url {
+  flex: 1;
+  min-width: 0;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.95);
+  letter-spacing: 0.005em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.safari .addressbar__url strong { font-weight: 600; }
+.safari .addressbar__url span { color: rgba(255, 255, 255, 0.5); font-weight: 450; }
+
+/* ---------- Página de inicio de Safari ---------- */
+.safari .startpage {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  background:
+    radial-gradient(78% 72% at 100% 100%, rgba(128, 68, 255, 0.42) 0%, transparent 62%),
+    radial-gradient(72% 66% at 0% 0%, rgba(30, 112, 255, 0.38) 0%, transparent 60%),
+    linear-gradient(155deg, #1d2649 0%, #161a30 52%, #221c46 100%);
+}
+
+.safari .startpage::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.05) 0%, transparent 16%);
+}
+
+.safari .startpage__inner {
+  position: relative;
+  padding: 16px 14px 22px;
+}
+
+.safari .startpage h2 {
+  margin: 0 0 12px;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.012em;
+  color: #fff;
+}
+
+.safari .fav-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px 6px;
+}
+
+.safari .fav-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  text-decoration: none;
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.2;
+  text-align: center;
+  transition: transform 0.12s ease;
+}
+
+.safari .fav-tile:active { transform: scale(0.93); }
+.safari .fav-tile:focus-visible { outline: 2px solid #9bd5ff; outline-offset: 3px; border-radius: 14px; }
+
+.safari .fav-tile__icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 13.5px;
+  overflow: hidden;
+  flex: none;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 8px 18px rgba(0, 4, 24, 0.34), inset 0 0.5px 0 rgba(255, 255, 255, 0.28);
+}
+
+.safari .fav-tile__icon > svg { width: 56px; height: 56px; }
+.safari .fav-tile__icon > svg.g46 { width: 36px; height: 36px; }
+
+.safari .fa-apple { background: linear-gradient(180deg, #3d3e46 0%, #141519 100%); }
+.safari .fa-apple svg { width: 26px; height: 30px; }
+.safari .fa-icloud { background: linear-gradient(180deg, #ffffff 0%, #e4f1ff 100%); }
+.safari .fa-icloud svg { width: 38px; height: 38px; }
+.safari .fa-google { background: #ffffff; }
+
+.safari .glyph--google-big {
+  font-size: 30px;
+  background: conic-gradient(from -45deg, #4285f4 0 25%, #34a853 0 50%, #fbbc05 0 75%, #ea4335 0 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.safari .fa-youtube { background: #ffffff; }
+.safari .fa-wiki { background: #ffffff; font-family: Georgia, "Times New Roman", serif; font-size: 28px; font-weight: 700; color: #111; line-height: 1; }
+.safari .fa-github { background: linear-gradient(180deg, #3d424f 0%, #14161c 100%); }
+.safari .fa-x { background: #050608; color: #fff; font-size: 26px; letter-spacing: -0.03em; }
+.safari .fa-noticias { background: #ffffff; color: #ff2d55; font-size: 30px; }
+.safari .icon-mapas { background: #8fd66b; }
+
+.safari .section { margin-top: 22px; }
+.safari .section h2 { font-size: 15px; margin-bottom: 9px; }
+
+.safari .privacy-card {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.075);
+  box-shadow: inset 0 0 0 0.5px rgba(255, 255, 255, 0.09), 0 10px 24px rgba(0, 4, 24, 0.16);
+}
+
+.safari .privacy-card__icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  background: rgba(48, 209, 88, 0.17);
+  color: #42e06c;
+}
+
+.safari .privacy-card__icon svg { width: 19px; height: 19px; }
+.safari .privacy-card__text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.safari .privacy-card__text strong { font-size: 13px; font-weight: 600; color: #fff; }
+.safari .privacy-card__text span { font-size: 11px; color: rgba(255, 255, 255, 0.56); line-height: 1.3; }
+
+.safari .bars {
+  display: none;
+  align-items: flex-end;
+  gap: 4px;
+  height: 32px;
+  flex: none;
+  padding-right: 4px;
+}
+
+.safari .bars i {
+  display: block;
+  width: 7px;
+  border-radius: 3px 3px 1.5px 1.5px;
+  background: linear-gradient(180deg, #5cf083 0%, #2fcf5b 100%);
+}
+
+.safari .sug-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+}
+
+.safari .sug-card {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+  padding: 8px 11px 8px 8px;
+  border-radius: 13px;
+  background: rgba(255, 255, 255, 0.065);
+  box-shadow: inset 0 0 0 0.5px rgba(255, 255, 255, 0.085);
+  color: inherit;
+  text-decoration: none;
+  transition: transform 0.12s ease, background 0.15s ease;
+}
+
+.safari .sug-card:active { transform: scale(0.985); background: rgba(255, 255, 255, 0.11); }
+
+.safari .sug-thumb {
+  width: 46px;
+  height: 46px;
+  border-radius: 10px;
+  flex: none;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 4px 10px rgba(0, 4, 24, 0.28);
+}
+
+.safari .sug-thumb svg { width: 46px; height: 46px; }
+.safari .sug-thumb--apple { background: linear-gradient(180deg, #3d3e46 0%, #141519 100%); }
+.safari .sug-thumb--apple svg { width: 22px; height: 26px; }
+.safari .sug-thumb--news { background: linear-gradient(180deg, #ff6a80 0%, #e8284f 100%); color: #fff; font-size: 24px; }
+.safari .sug-thumb--clima { background: linear-gradient(180deg, #42b0ff 0%, #0b6cff 100%); }
+.safari .sug-thumb--clima svg { width: 40px; height: 40px; }
+.safari .sug-meta { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.safari .sug-meta strong { font-size: 12.5px; font-weight: 600; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.safari .sug-meta span { font-size: 11.5px; color: rgba(255, 255, 255, 0.52); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* ---------- Safari en pantallas angostas ---------- */
+@container pantalla (max-width: 365px) {
+  .safari .fav-tile__icon { width: 50px; height: 50px; }
+  .safari .fav-tile__icon > svg { width: 50px; height: 50px; }
+  .safari .fav-tile__icon > svg.g46 { width: 32px; height: 32px; }
+  .safari .fav-tile__icon > svg.g46 { width: 32px; height: 32px; }
+  .safari .glyph--google-big { font-size: 27px; }
+  .safari .fa-wiki { font-size: 25px; }
+  .safari .fa-x { font-size: 23px; }
+  .safari .fa-noticias { font-size: 27px; }
+  .safari .tb-btn { width: 28px; }
+}
+
+/* ---------- Safari en tableta / compu ---------- */
+@container pantalla (min-width: 760px) and (min-height: 560px) {
+  .safari { font-size: 13px; }
+
+  .safari__sidebar {
+    position: relative;
+    z-index: auto;
+    width: 226px;
+    flex: none;
+    transform: none;
+    transition: none;
+    box-shadow: inset -1px 0 0 rgba(255, 255, 255, 0.05);
+    background: linear-gradient(180deg, rgba(64, 68, 86, 0.8) 0%, rgba(44, 47, 63, 0.84) 100%);
+    -webkit-backdrop-filter: blur(38px) saturate(150%);
+    backdrop-filter: blur(38px) saturate(150%);
+  }
+
+  .safari__scrim { display: none; }
+
+  .safari .sidebar__top { height: 52px; padding: 0 18px; }
+
+  .safari .side-list li { height: 30px; }
+  .safari .side-list li > a { padding: 0 12px; }
+
+  .safari .tb-btn--sidebar { display: none; }
+  .safari .tb-btn--hide-sm { display: grid; }
+
+  .safari .toolbar {
+    height: 52px;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: 8px;
+    padding: 0 12px 0 8px;
+  }
+
+  .safari .toolbar__left { justify-self: start; }
+  .safari .toolbar__right { justify-self: end; }
+
+  .safari .addressbar {
+    width: clamp(260px, 31cqw, 480px);
+    height: 32px;
+    flex: none;
+  }
+
+  .safari .startpage__inner { padding: 26px 36px 24px; }
+  .safari .startpage h2 { margin-bottom: 12px; font-size: 20.5px; }
+
+  .safari .fav-grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 18px 8px;
+  }
+
+  .safari .fav-tile { gap: 7px; font-size: 12.5px; }
+  .safari .fav-tile__icon { width: 72px; height: 72px; border-radius: 16.5px; }
+  .safari .fav-tile__icon > svg { width: 72px; height: 72px; }
+  .safari .fav-tile__icon > svg.g46 { width: 46px; height: 46px; }
+  .safari .fa-apple svg { width: 34px; height: 38px; }
+  .safari .fa-icloud svg { width: 48px; height: 48px; }
+  .safari .glyph--google-big { font-size: 40px; }
+  .safari .fa-wiki { font-size: 36px; }
+  .safari .fa-x { font-size: 34px; }
+  .safari .fa-noticias { font-size: 38px; }
+
+  .safari .section h2 { font-size: 16px; }
+  .safari .privacy-card { gap: 13px; padding: 11px 16px; }
+  .safari .privacy-card__icon { width: 38px; height: 38px; }
+  .safari .privacy-card__icon svg { width: 21px; height: 21px; }
+  .safari .privacy-card__text strong { font-size: 13.5px; }
+  .safari .privacy-card__text span { font-size: 11.5px; }
+  .safari .bars { display: flex; }
+  .safari .sug-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  .safari .sug-thumb { width: 54px; height: 54px; }
+  .safari .sug-thumb svg { width: 54px; height: 54px; }
+  .safari .sug-thumb--apple svg { width: 26px; height: 30px; }
+}
+
+/* ---------- Safari en celular horizontal ---------- */
+@container pantalla (max-height: 500px) and (min-width: 600px) {
+  .safari .toolbar { height: 40px; }
+  .safari .sidebar__top { height: 30px; }
+  .safari .startpage__inner { padding: 12px 16px 18px; }
+  .safari .fav-grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 10px 6px;
+  }
+  .safari .fav-tile__icon { width: 46px; height: 46px; border-radius: 11px; }
+  .safari .fav-tile__icon > svg { width: 46px; height: 46px; }
+  .safari .fav-tile__icon > svg.g46 { width: 30px; height: 30px; }
+  .safari .glyph--google-big { font-size: 25px; }
+  .safari .fa-wiki { font-size: 23px; }
+  .safari .fa-x { font-size: 22px; }
+  .safari .fa-noticias { font-size: 25px; }
+  .safari .section { margin-top: 16px; }
+  .safari .sug-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .safari .bars { display: flex; }
+}

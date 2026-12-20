@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#000000">
+  <meta name="description" content="macOS Móvil: un macOS de bolsillo para tu iPhone.">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="macOS">
+  <title>macOS · Benjamin</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2357d5ff'/%3E%3Cstop offset='1' stop-color='%230a70ff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='15' fill='url(%23g)'/%3E%3Cpath fill='%23fff' transform='translate(20 13) scale(0.0625)' d='M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z'/%3E%3C/svg%3E">
+  <link rel="apple-touch-icon" href="iconos/icono-180.png">
+  <link rel="stylesheet" href="css/estilos.css">
+  <link rel="stylesheet" href="css/escritorio.css">
+  <link rel="stylesheet" href="css/safari.css">
+  <link rel="stylesheet" href="css/apps.css">
+  <link rel="stylesheet" href="css/apps2.css">
+</head>
+<body>
+
+  <!-- Logo de Apple reutilizable -->
+  <svg class="sprite" aria-hidden="true" focusable="false">
+    <symbol id="apple-logo" viewBox="0 0 384 512">
+      <path fill="currentColor" d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/>
+    </symbol>
+  </svg>
+
+  <div class="marco">
+    <div class="pantalla" id="pantalla">
+
+      <!-- ================= Fondo de pantalla ================= -->
+      <div class="wallpaper" aria-hidden="true">
+        <img class="wallpaper__img" src="fondo.svg" alt="" draggable="false">
+        <div class="wallpaper__vignette"></div>
+        <div class="wallpaper__grain"></div>
+      </div>
+
+      <main class="sistema" id="sistema">
+
+        <!-- ================= 1 · Arranque (Apple + barra de progreso) ================= -->
+        <section class="boot-screen" id="bootScreen" aria-label="Iniciando macOS">
+          <div class="boot">
+            <svg class="boot__logo" viewBox="0 0 384 512" aria-hidden="true"><use href="#apple-logo"/></svg>
+            <div class="boot__bar" id="bootBar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Progreso de inicio">
+              <span class="boot__fill" id="bootFill"></span>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= 2 · Ingreso: PIN (o creación de cuenta) ================= -->
+        <section class="lock-screen" id="lockScreen" hidden aria-label="Inicio de sesión">
+
+          <!-- Indicador de pasos de la creación de cuenta (2 puntos) -->
+          <div class="pasos" id="stepDots" hidden aria-hidden="true">
+            <span class="pasos__dot is-active" data-paso="0"></span>
+            <span class="pasos__dot" data-paso="1"></span>
+          </div>
+
+          <div class="lock-layout">
+
+            <!-- Perfil + campos -->
+            <div class="profile" id="profile">
+              <div class="avatar-carrusel" id="avatarCarrusel">
+                <button class="avatar avatar--preview" type="button" data-lado="-2" aria-hidden="true">
+                  <span class="avatar__letter">?</span>
+                </button>
+                <button class="avatar avatar--preview" type="button" data-lado="-1" aria-hidden="true">
+                  <span class="avatar__letter">?</span>
+                </button>
+                <button class="avatar" id="avatarButton" type="button" aria-label="Foto de perfil">
+                  <span class="avatar__letter" id="avatarLetter" aria-hidden="true">B</span>
+                </button>
+                <button class="avatar avatar--preview" type="button" data-lado="1" aria-hidden="true">
+                  <span class="avatar__letter">?</span>
+                </button>
+                <button class="avatar avatar--preview" type="button" data-lado="2" aria-hidden="true">
+                  <span class="avatar__letter">?</span>
+                </button>
+              </div>
+              <p class="avatar-hint" id="avatarHint" hidden>Deslizá la foto para cambiar el color</p>
+
+              <h1 class="profile__name" id="profileName">Benjamin</h1>
+
+              <form class="login-form" id="loginForm" novalidate autocomplete="off">
+                <div class="field field--name" id="nameField" data-field="nombre" hidden>
+                  <span class="field__icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <circle cx="12" cy="8.4" r="4"/>
+                      <path d="M4.6 20c.8-3.7 3.8-5.7 7.4-5.7s6.6 2 7.4 5.7"/>
+                    </svg>
+                  </span>
+                  <input
+                    class="field__input"
+                    id="nameInput"
+                    type="text"
+                    placeholder="Nombre"
+                    aria-label="Nombre"
+                    aria-describedby="formMessage"
+                    autocomplete="off"
+                    autocapitalize="words"
+                    autocorrect="off"
+                    spellcheck="false"
+                    inputmode="none"
+                    readonly
+                    maxlength="32">
+                </div>
+
+                <div class="field field--pass is-active" id="passwordField" data-field="pin">
+                  <span class="field__icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="4.5" y="10.4" width="15" height="9.8" rx="2.8"/>
+                      <path d="M8 10.4V7.8a4 4 0 0 1 8 0v2.6"/>
+                      <circle cx="12" cy="15.3" r="1.25" fill="currentColor" stroke="none"/>
+                    </svg>
+                  </span>
+                  <input
+                    class="password-field__input"
+                    id="passwordInput"
+                    type="text"
+                    placeholder="PIN"
+                    aria-label="PIN"
+                    aria-describedby="formMessage"
+                    autocomplete="off"
+                    autocapitalize="off"
+                    autocorrect="off"
+                    spellcheck="false"
+                    inputmode="none"
+                    readonly
+                    maxlength="12">
+                  <button class="password-field__submit" id="submitButton" type="submit" aria-label="Iniciar sesión" title="Iniciar sesión">
+                    <svg class="icon-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                      <path d="M5 12h13M12.5 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <span class="spinner" aria-hidden="true"></span>
+                  </button>
+                </div>
+                <p class="form-message" id="formMessage" role="alert" aria-live="assertive"></p>
+              </form>
+            </div>
+
+            <!-- Teclado en pantalla -->
+            <div class="keyboard-area">
+              <section class="keyboard-panel" id="keyboardPanel" aria-label="Teclado en pantalla" aria-busy="false">
+                <div class="keyboard" id="keyboard"></div>
+              </section>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- ================= 3 · Escritorio ================= -->
+        <section class="desktop" id="desktopScreen" hidden aria-label="Escritorio de macOS">
+
+          <!-- Barra de menús -->
+          <header class="menubar" id="menubar">
+            <div class="menubar__group">
+              <button class="menubar__item menubar__apple" id="appleMenuBtn" type="button" aria-label="Menú Apple" aria-haspopup="true" aria-expanded="false">
+                <svg viewBox="0 0 384 512" aria-hidden="true"><use href="#apple-logo"/></svg>
+              </button>
+              <span class="menubar__item menubar__app" id="menubarApp">Finder</span>
+              <button class="menubar__item menubar__menu menubar__extra" type="button" data-menu="archivo">Archivo</button>
+              <button class="menubar__item menubar__menu menubar__extra" type="button" data-menu="edicion">Edición</button>
+              <button class="menubar__item menubar__menu menubar__extra" type="button" data-menu="visualizacion">Visualización</button>
+              <button class="menubar__item menubar__menu menubar__extra" type="button" data-menu="historial">Historial</button>
+              <button class="menubar__item menubar__menu menubar__extra" type="button" data-menu="marcadores">Marcadores</button>
+              <button class="menubar__item menubar__menu menubar__extra" type="button" data-menu="ventana">Ventana</button>
+              <button class="menubar__item menubar__menu menubar__extra" type="button" data-menu="ayuda">Ayuda</button>
+            </div>
+            <div class="menubar__group menubar__right">
+              <span class="menubar__status menubar__status--extra" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
+                  <rect x="8" y="3.5" width="11" height="11" rx="2.6"/><path d="M16 18H6.4a2.6 2.6 0 0 1-2.6-2.6V6.8" stroke-linecap="round"/>
+                </svg>
+              </span>
+              <span class="menubar__status menubar__status--extra" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+                  <path d="M4.5 7.5h13.2M4.5 12h13.2M4.5 16.5h13.2"/><circle cx="9" cy="7.5" r="2.1" fill="currentColor" stroke="none"/><circle cx="15" cy="12" r="2.1" fill="currentColor" stroke="none"/><circle cx="8" cy="16.5" r="2.1" fill="currentColor" stroke="none"/>
+                </svg>
+              </span>
+              <span class="menubar__status menubar__status--battery" aria-hidden="true">
+                <svg viewBox="0 0 28 14">
+                  <rect x="1" y="1.6" width="22.4" height="10.8" rx="3.2" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".9"/>
+                  <rect x="3" y="3.6" width="18.4" height="6.8" rx="1.7" fill="currentColor"/>
+                  <path d="M25 5.1c1.2.4 1.9 1.1 1.9 1.9s-.7 1.5-1.9 1.9z" fill="currentColor" opacity=".75"/>
+                </svg>
+              </span>
+              <span class="menubar__status" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round">
+                  <path d="M2.4 8.5a14 14 0 0 1 19.2 0" stroke-width="1.9"/>
+                  <path d="M5.6 12a9.4 9.4 0 0 1 12.8 0" stroke-width="1.9"/>
+                  <path d="M8.8 15.4a4.8 4.8 0 0 1 6.4 0" stroke-width="1.9"/>
+                  <circle cx="12" cy="18.7" r="1.7" fill="currentColor" stroke="none"/>
+                </svg>
+              </span>
+              <span class="menubar__clock" id="menubarClock">Sáb 19 dic 20:52</span>
+            </div>
+          </header>
+
+          <!-- Menú Apple -->
+          <div class="apple-menu" id="appleMenu" role="menu" hidden>
+            <button class="apple-menu__item" type="button" role="menuitem" data-action="acerca">Acerca de este Mac</button>
+            <div class="apple-menu__sep" role="separator"></div>
+            <button class="apple-menu__item" type="button" role="menuitem" data-action="ajustes">Ajustes del Sistema…</button>
+            <div class="apple-menu__sep" role="separator"></div>
+            <button class="apple-menu__item" type="button" role="menuitem" data-action="bloquear">Bloquear pantalla</button>
+            <button class="apple-menu__item" type="button" role="menuitem" data-action="reiniciar">Reiniciar…</button>
+          </div>
+
+          <!-- Íconos del escritorio -->
+          <div class="desktop-icons" id="desktopIcons">
+            <button class="desk-icon" type="button" data-folder="Macintosh HD">
+              <img src="iconos/ws-harddisk.svg" alt="" draggable="false">
+              <span>Macintosh HD</span>
+            </button>
+            <button class="desk-icon" type="button" data-folder="Documentos">
+              <img src="iconos/ws-folder.svg" alt="" draggable="false">
+              <span>Documentos</span>
+            </button>
+            <button class="desk-icon" type="button" data-folder="Capturas">
+              <img src="iconos/ws-folder.svg" alt="" draggable="false">
+              <span>Capturas</span>
+            </button>
+          </div>
+
+          <!-- Ventana de la app activa -->
+          <section class="window" id="window" hidden aria-label="Ventana">
+            <div class="window__bar">
+              <div class="traffic">
+                <button class="tl tl--close" type="button" data-win="close" aria-label="Cerrar ventana"></button>
+                <button class="tl tl--min" type="button" data-win="min" aria-label="Minimizar ventana"></button>
+                <button class="tl tl--max" type="button" data-win="max" aria-label="Maximizar o restaurar ventana"></button>
+              </div>
+              <div class="window__slot" id="windowSlot"></div>
+            </div>
+            <div class="window__content" id="windowContent"></div>
+          </section>
+
+          <!-- Launchpad -->
+          <div class="launchpad" id="launchpad" hidden>
+            <div class="launchpad__panel">
+              <div class="launchpad__search" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.6" cy="10.6" r="6.1"/><path d="m15.3 15.3 4.6 4.6"/></svg>
+                <span>Buscar</span>
+              </div>
+              <div class="launchpad__grid" id="launchpadGrid"></div>
+            </div>
+          </div>
+
+          <!-- Aviso breve -->
+          <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+          <!-- Dock -->
+          <nav class="dock" id="dock" aria-label="Dock">
+            <!-- Finder -->
+            <button class="dock__item is-running" type="button" data-app="finder" aria-label="Finder">
+              <span class="dock__tip">Finder</span>
+              <span class="app-icon app-icon--img"><img src="iconos/finder.png" alt="" draggable="false"></span>
+              <span class="dock__dot"></span>
+            </button>
+            <!-- Launchpad -->
+            <button class="dock__item" type="button" data-app="launchpad" aria-label="Launchpad">
+              <span class="dock__tip">Launchpad</span>
+              <span class="app-icon app-icon--img"><img src="iconos/launchpad.png" alt="" draggable="false"></span>
+              <span class="dock__dot"></span>
+            </button>
+            <!-- Safari -->
+            <button class="dock__item is-running" type="button" data-app="safari" aria-label="Safari">
+              <span class="dock__tip">Safari</span>
+              <span class="app-icon app-icon--img"><img src="iconos/safari.png" alt="" draggable="false"></span>
+              <span class="dock__dot"></span>
+            </button>
+            <!-- Mensajes -->
+            <button class="dock__item" type="button" data-app="mensajes" aria-label="Mensajes">
+              <span class="dock__tip">Mensajes</span>
+              <span class="app-icon app-icon--img"><img src="iconos/messages.png" alt="" draggable="false"></span>
+              <span class="dock__dot"></span>
+            </button>
+            <!-- Mail -->
+            <button class="dock__item" type="button" data-app="mail" aria-label="Mail">
+              <span class="dock__tip">Mail</span>
+              <span class="app-icon app-icon--img"><img src="iconos/mail.png" alt="" draggable="false"></span>
+              <span class="dock__dot"></span>
+            </button>
+            <!-- Mapas -->
+            <button class="dock__item" type="button" data-app="mapas" aria-label="Mapas">
+              <span class="dock__tip">Mapas</span>
+              <span class="app-icon app-icon--img"><img src="iconos/maps.png" alt="" draggable="false"></span>
+              <span class="dock__dot"></span>
+            </button>
+            <!-- Fotos -->
+            <button class="dock__item" type="button" data-app="fotos" aria-label="Fotos">
+              <span class="dock__tip">Fotos</span>
+              <span class="app-icon app-icon--img"><img src="iconos/photos.png" alt="" draggable="false"></span>
+              <span class="dock__dot"></span>
+            </button>
+            <!-- FaceTime -->
+            <button class="dock__item" type="button" data-app="facetime" aria-label="FaceTime">
+              <span class="dock__tip">FaceTime</span>
+              <span class="app-icon app-icon--img"><img src="iconos/facetime.png" alt="" draggable="false"></span>
+              <span class="dock__dot"></span>
+            </button>
+            <!-- Calendario (réplica vectorial con la fecha de hoy) -->
+            <button class="dock__item" type="button" data-app="calendario" aria-label="Calendario">
+              <span class="dock__tip">Calendario</span>
+              <span class="app-icon app-icon--replica">
+                <svg viewBox="0 0 64 64" aria-hidden="true">
+                  <defs>
+                    <clipPath id="cal-clip"><rect x=".5" y=".5" width="63" height="63" rx="15"/></clipPath>
+                    <linearGradient id="cal-bg" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0" stop-color="#ffffff"/><stop offset=".68" stop-color="#f6f7f9"/><stop offset="1" stop-color="#e5e8ee"/>
+                    </linearGradient>
+                    <linearGradient id="cal-red" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0" stop-color="#ff6c60"/><stop offset=".55" stop-color="#fa4a3f"/><stop offset="1" stop-color="#ef3329"/>
+                    </linearGradient>
+                  </defs>
+                  <g clip-path="url(#cal-clip)">
+                    <rect x=".5" y=".5" width="63" height="63" fill="url(#cal-bg)"/>
+                    <path d="M.5 15.5A15 15 0 0 1 15.5.5h33a15 15 0 0 1 15 15V21H.5z" fill="url(#cal-red)"/>
+                    <path d="M.5 15.5A15 15 0 0 1 15.5.5h33a15 15 0 0 1 15 15" fill="none" stroke="rgba(255,255,255,.35)" stroke-width=".8"/>
+                    <text id="dockCalMes" x="32" y="16" text-anchor="middle" font-size="11.5" font-weight="700" fill="#fff" letter-spacing=".7">DIC</text>
+                    <text id="dockCalDia" x="32" y="52.5" text-anchor="middle" font-size="33.5" font-weight="500" fill="#1d1d1f" letter-spacing="-1.2">19</text>
+                  </g>
+                  <rect x=".75" y=".75" width="62.5" height="62.5" rx="14.8" fill="none" stroke="rgba(0,0,0,.1)" stroke-width=".7"/>
+                </svg>
+              </span>
+              <span class="dock__dot"></span>
+            </button>
+            <!-- Contactos (réplica vectorial estilo Big Sur+) -->
+            <button class="dock__item" type="button" data-app="contactos" aria-label="Contactos">
+              <span class="dock__tip">Contactos</span>
+              <span class="app-icon app-icon--replica">
+                <svg viewBox="0 0 64 64" aria-hidden="true">
+                  <defs>
+                    <clipPath id="ct-clip"><rect x=".5" y=".5" width="63" height="63" rx="15"/></clipPath>
+                    <clipPath id="ct-circle"><circle cx="31.5" cy="33" r="18"/></clipPath>
+                    <linearGradient id="ct-bg" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0" stop-color="#dcb992"/><stop offset=".55" stop-color="#c89b6c"/><stop offset="1" stop-color="#aa7949"/>
+                    </linearGradient>
+                    <radialGradient id="ct-light" cx="32%" cy="16%" r="85%">
+                      <stop offset="0" stop-color="#f8e3c9" stop-opacity=".62"/><stop offset=".55" stop-color="#f8e3c9" stop-opacity="0"/></radialGradient>
+                  </defs>
+                  <g clip-path="url(#ct-clip)">
+                    <rect x=".5" y=".5" width="63" height="63" fill="url(#ct-bg)"/>
+                    <rect x=".5" y=".5" width="63" height="63" fill="url(#ct-light)"/>
+                    <rect x="59" y="8.5" width="6.5" height="9" rx="1.8" fill="#3aa0ff"/>
+                    <rect x="59" y="19.5" width="6.5" height="9" rx="1.8" fill="#ff9f0a"/>
+                    <rect x="59" y="30.5" width="6.5" height="9" rx="1.8" fill="#34c759"/>
+                    <rect x="59" y="41.5" width="6.5" height="9" rx="1.8" fill="#ff453a"/>
+                    <circle cx="31.5" cy="33" r="18" fill="rgba(92,58,26,.16)"/>
+                    <g clip-path="url(#ct-circle)" fill="#7a5330">
+                      <circle cx="31.5" cy="28.3" r="6.3"/>
+                      <path d="M15.5 54.5c0-9.8 7-15.4 16-15.4s16 5.6 16 15.4z"/>
+                    </g>
+                    <circle cx="31.5" cy="33" r="18" fill="none" stroke="#6c4724" stroke-width="2" opacity=".8"/>
+                  </g>
+                  <rect x=".75" y=".75" width="62.5" height="62.5" rx="14.8" fill="none" stroke="rgba(255,255,255,.3)" stroke-width=".8"/>
+                </svg>
+              </span>
+              <span class="dock__dot"></span>
+            </button>
+            <!-- Recordatorios -->
+            <button class="dock__item" type="button" data-app="recordatorios" aria-label="Recordatorios">
+              <span class="dock__tip">Recordatorios</span>
+              <span class="app-icon app-icon--img"><img src="iconos/reminders.png" alt="" draggable="false"></span>
+              <span class="dock__dot"></span>
+            </button>
+            <!-- Notas -->
+            <button class="dock__item" type="button" data-app="notas" aria-label="Notas">
+              <span class="dock__tip">Notas</span>
+              <span class="app-icon app-icon--img"><img src="iconos/notes.png" alt="" draggable="false"></span>
+              <span class="dock__dot"></span>
+            </button>
+            <!-- Música -->
+            <button class="dock__item" type="button" data-app="musica" aria-label="Música">
+              <span class="dock__tip">Música</span>
+              <span class="app-icon app-icon--img"><img src="iconos/music.png" alt="" draggable="false"></span>
+              <span class="dock__dot"></span>
+            </button>
+            <!-- Podcasts -->
+            <button class="dock__item" type="button" data-app="podcasts" aria-label="Podcasts">
+              <span class="dock__tip">Podcasts</span>
+              <span class="app-icon app-icon--img"><img src="iconos/podcasts.png" alt="" draggable="false"></span>
+              <span class="dock__dot"></span>
+            </button>
+            <!-- TV -->
+            <button class="dock__item" type="button" data-app="tv" aria-label="TV">
+              <span class="dock__tip">TV</span>
+              <span class="app-icon app-icon--img"><img src="iconos/tv.png" alt="" draggable="false"></span>
+              <span class="dock__dot"></span>
+            </button>
+            <!-- App Store -->
+            <button class="dock__item" type="button" data-app="appstore" aria-label="App Store">
+              <span class="dock__tip">App Store</span>
+              <span class="app-icon app-icon--img"><img src="iconos/appstore.png" alt="" draggable="false"></span>
+              <span class="dock__dot"></span>
+            </button>
+            <!-- Ajustes del Sistema -->
+            <button class="dock__item" type="button" data-app="ajustes" aria-label="Ajustes del Sistema">
+              <span class="dock__tip">Ajustes del Sistema</span>
+              <span class="app-icon app-icon--img"><img src="iconos/system-preferences.png" alt="" draggable="false"></span>
+              <span class="dock__dot"></span>
+            </button>
+
+            <span class="dock__sep" aria-hidden="true"></span>
+
+            <!-- Descargas -->
+            <button class="dock__item" type="button" data-app="descargas" aria-label="Descargas">
+              <span class="dock__tip">Descargas</span>
+              <span class="app-icon app-icon--aux"><img src="iconos/ws-folder.svg" alt="" draggable="false"></span>
+              <span class="dock__dot"></span>
+            </button>
+            <!-- Papelera -->
+            <button class="dock__item" type="button" data-app="papelera" aria-label="Papelera">
+              <span class="dock__tip">Papelera</span>
+              <span class="app-icon app-icon--aux"><img src="iconos/ws-trash-full.svg" alt="" draggable="false"></span>
+              <span class="dock__dot"></span>
+            </button>
+          </nav>
+
+        </section>
+
+        <div class="sr-only" id="srAnnouncer" aria-live="polite"></div>
+      </main>
+    </div>
+  </div>
+
+  <script src="js/app.js" defer></script>
+  <script src="js/datos.js" defer></script>
+  <script src="js/apps.js" defer></script>
+  <script src="js/escritorio.js" defer></script>
+</body>
+</html>

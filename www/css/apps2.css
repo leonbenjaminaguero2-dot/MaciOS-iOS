@@ -1,0 +1,532 @@
+/* ==========================================================================
+   macOS Móvil · Apps: Ajustes del Sistema, Contactos, Música, Acerca de y
+   pantalla "Próximamente" para las apps que faltan.
+   ========================================================================== */
+
+/* ==========================================================================
+   Ajustes del Sistema
+   ========================================================================== */
+.ajustes {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: #181c2a;
+  padding: 14px 12px 24px;
+}
+
+.ajustes__inner {
+  width: 100%;
+  max-width: 620px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.ajustes__account {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, rgba(30, 112, 255, 0.24), rgba(128, 68, 255, 0.2));
+  box-shadow: inset 0 0 0 0.5px rgba(255, 255, 255, 0.12);
+}
+
+.ajustes__avatar {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background:
+    radial-gradient(120% 95% at 28% 16%, rgba(255, 255, 255, 0.42) 0%, rgba(255, 255, 255, 0) 48%),
+    linear-gradient(155deg, var(--cuenta-a, #3b9dff) 0%, var(--cuenta-b, #0a4fd6) 100%);
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.26), 0 8px 18px rgba(0, 10, 50, 0.4);
+  font-size: 24px;
+  font-weight: 800;
+  font-style: normal;
+  color: #ffffff;
+  text-shadow: 0 2px 8px rgba(0, 10, 50, 0.3);
+}
+
+.ajustes__account strong { display: block; font-size: 16px; font-weight: 700; }
+.ajustes__account div span { display: block; margin-top: 2px; font-size: 12px; color: rgba(255, 255, 255, 0.58); }
+
+.ajustes__group {
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.055);
+  box-shadow: inset 0 0 0 0.5px rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+
+.ajustes__group h4 {
+  margin: 0;
+  padding: 11px 14px 6px;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.45);
+}
+
+.ajustes__row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px 12px;
+  cursor: pointer;
+}
+
+.ajustes__row + .ajustes__row,
+.ajustes__group h4 + .ajustes__row { border-top: 1px solid rgba(255, 255, 255, 0.07); }
+
+.ajustes__row > .ajustes__txt { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+
+.ajustes__row strong,
+.ajustes__action strong { font-size: 14px; font-weight: 600; }
+
+.ajustes__row small,
+.ajustes__action small { font-size: 12px; line-height: 1.3; color: rgba(255, 255, 255, 0.5); }
+
+.switch {
+  -webkit-appearance: none;
+  appearance: none;
+  position: relative;
+  flex: none;
+  width: 46px;
+  height: 28px;
+  margin: 0;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.2);
+  cursor: pointer;
+  outline: none;
+  transition: background 0.2s ease;
+}
+
+.switch::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+  transition: transform 0.2s var(--ease-out);
+}
+
+.switch:checked { background: #30d158; }
+.switch:checked::after { transform: translateX(18px); }
+.switch:focus-visible { box-shadow: 0 0 0 3px rgba(10, 132, 255, 0.55); }
+
+.ajustes__action {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 11px 14px;
+  border: 0;
+  background: transparent;
+  color: #fff;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.ajustes__action + .ajustes__action,
+.ajustes__group h4 + .ajustes__action { border-top: 1px solid rgba(255, 255, 255, 0.07); }
+
+.ajustes__action:active { background: rgba(255, 255, 255, 0.06); }
+
+.ajustes__ico {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+}
+
+.ajustes__ico svg { width: 18px; height: 18px; }
+.ajustes__ico--lock { background: rgba(10, 132, 255, 0.22); color: #63b3ff; }
+.ajustes__ico--restart { background: rgba(255, 159, 10, 0.2); color: #ffb340; }
+.ajustes__txt { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+
+.ajustes__chev { flex: none; font-size: 20px; line-height: 1; color: rgba(255, 255, 255, 0.32); }
+
+.ajustes__foot { margin: 4px 0 0; text-align: center; font-size: 11.5px; color: rgba(255, 255, 255, 0.38); }
+
+/* ==========================================================================
+   Contactos
+   ========================================================================== */
+.contacto {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  display: flex;
+  background: #181c2a;
+  padding: 18px 14px;
+}
+
+.contacto__card {
+  width: 100%;
+  max-width: 380px;
+  margin: auto;
+  padding: 22px 18px 18px;
+  border-radius: 18px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.085), rgba(255, 255, 255, 0.045));
+  box-shadow: inset 0 0 0 0.5px rgba(255, 255, 255, 0.12), 0 16px 40px rgba(0, 4, 24, 0.3);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.contacto__avatar {
+  display: grid;
+  place-items: center;
+  width: 92px;
+  height: 92px;
+  border-radius: 50%;
+  background:
+    radial-gradient(120% 95% at 28% 16%, rgba(255, 255, 255, 0.42) 0%, rgba(255, 255, 255, 0) 48%),
+    linear-gradient(155deg, var(--cuenta-a, #3b9dff) 0%, var(--cuenta-b, #0a4fd6) 100%);
+  box-shadow: inset 0 0 0 3px rgba(255, 255, 255, 0.24), 0 14px 32px rgba(0, 10, 50, 0.4);
+  color: #ffffff;
+  font-size: 46px;
+  font-weight: 800;
+  font-style: normal;
+  text-shadow: 0 3px 12px rgba(0, 10, 50, 0.3);
+}
+
+.contacto__card h3 { margin: 4px 0 0; font-size: 20px; font-weight: 700; }
+.contacto__rol { margin-top: -7px; font-size: 12.5px; color: rgba(255, 255, 255, 0.52); }
+
+.contacto__datos {
+  width: 100%;
+  margin-top: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.contacto__dato {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 10px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.contacto__dato .ico {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  display: grid;
+  place-items: center;
+  color: #63b3ff;
+}
+
+.contacto__dato .ico svg { width: 17px; height: 17px; }
+.contacto__dato div { min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.contacto__dato small { font-size: 10.5px; color: rgba(255, 255, 255, 0.45); }
+.contacto__dato strong { font-size: 13.5px; font-weight: 500; overflow-wrap: anywhere; }
+
+.contacto__acciones {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.contacto__acciones button {
+  height: 38px;
+  border: 0;
+  border-radius: 10px;
+  background: rgba(10, 132, 255, 0.2);
+  color: #7cc0ff;
+  font: 600 13.5px/1 var(--font-sans);
+  cursor: pointer;
+}
+
+.contacto__acciones button:active { background: rgba(10, 132, 255, 0.34); }
+
+/* ==========================================================================
+   Música
+   ========================================================================== */
+.musica {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px 18px;
+  background:
+    radial-gradient(120% 90% at 50% 0%, rgba(70, 40, 150, 0.7) 0%, transparent 60%),
+    linear-gradient(180deg, #1d2140 0%, #151827 100%);
+}
+
+.musica__card {
+  width: 100%;
+  max-width: 360px;
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  text-align: center;
+}
+
+.musica__cover {
+  position: relative;
+  width: min(220px, 58cqw);
+  aspect-ratio: 1;
+  border-radius: 20px;
+  overflow: hidden;
+  background:
+    radial-gradient(90% 80% at 20% 10%, #4fd2ff 0%, transparent 55%),
+    radial-gradient(90% 90% at 100% 100%, #8b5cff 0%, transparent 60%),
+    linear-gradient(160deg, #143a9e 0%, #0a1740 60%, #1a0f4a 100%);
+  box-shadow: 0 24px 50px rgba(0, 3, 24, 0.55), inset 0 0 0 0.5px rgba(255, 255, 255, 0.18);
+  display: grid;
+  place-items: center;
+}
+
+.musica__cover svg {
+  position: relative;
+  z-index: 1;
+  width: 44%;
+  height: 44%;
+  color: rgba(255, 255, 255, 0.92);
+  filter: drop-shadow(0 6px 16px rgba(0, 0, 0, 0.4));
+}
+
+.musica__cover::before,
+.musica__cover::after {
+  content: "";
+  position: absolute;
+  left: -15%;
+  right: -15%;
+  height: 38%;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+}
+
+.musica__cover::before { bottom: 8%; }
+.musica__cover::after { bottom: 16%; border-color: rgba(255, 255, 255, 0.12); }
+
+.musica.is-playing .musica__cover { animation: coverBreath 2.6s ease-in-out infinite; }
+
+@keyframes coverBreath {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.025); }
+}
+
+.musica__titulo { margin: 6px 0 0; font-size: 19px; font-weight: 700; letter-spacing: -0.01em; }
+.musica__artista { margin: -7px 0 0; font-size: 13px; color: rgba(255, 255, 255, 0.58); }
+
+.musica__progreso {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.musica__track { flex: 1; height: 5px; border-radius: 99px; background: rgba(255, 255, 255, 0.16); overflow: hidden; }
+
+.musica__fill {
+  display: block;
+  width: 0%;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #45b8ff, #b06bff);
+  transition: width 0.3s linear;
+}
+
+.musica__controles { display: flex; align-items: center; justify-content: center; gap: 22px; margin-top: 6px; }
+
+.musica__btn {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  cursor: pointer;
+}
+
+.musica__btn svg { width: 19px; height: 19px; }
+.musica__btn:active { transform: scale(0.93); }
+
+.musica__btn--play {
+  width: 62px;
+  height: 62px;
+  background: linear-gradient(180deg, #3ea3ff, #0a6cf5);
+  box-shadow: 0 10px 24px rgba(10, 108, 245, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+.musica__btn--play svg { width: 26px; height: 26px; }
+
+/* ==========================================================================
+   Acerca de este Mac
+   ========================================================================== */
+.acerca {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 22px 18px;
+  gap: 4px;
+  background: radial-gradient(100% 80% at 50% 0%, #232c55 0%, #171b2b 62%);
+}
+
+.acerca__logo {
+  width: 58px;
+  height: auto;
+  margin-bottom: 14px;
+  color: #f5f5f7;
+  filter: drop-shadow(0 0 22px rgba(255, 255, 255, 0.14));
+}
+
+.acerca h3 { margin: 0; font-size: 23px; font-weight: 700; letter-spacing: -0.015em; }
+.acerca__ver { margin: 2px 0 16px; font-size: 12.5px; color: rgba(255, 255, 255, 0.5); }
+
+.acerca__specs {
+  width: 100%;
+  max-width: 340px;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.08);
+  margin-bottom: 14px;
+}
+
+.acerca__spec {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 9px 13px;
+  font-size: 12.5px;
+  background: rgba(18, 22, 38, 0.6);
+}
+
+.acerca__spec span { color: rgba(255, 255, 255, 0.48); }
+.acerca__spec strong { font-weight: 600; text-align: right; }
+.acerca__nota { margin: 0; max-width: 330px; font-size: 12px; line-height: 1.5; color: rgba(255, 255, 255, 0.46); }
+
+/* ==========================================================================
+   Apps "Próximamente"
+   ========================================================================== */
+.generico {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 22px 20px;
+  gap: 6px;
+  background: radial-gradient(110% 80% at 50% 0%, #222b50 0%, #171b2a 64%);
+}
+
+.generico__icon { width: 78px; height: 78px; margin-bottom: 8px; }
+.generico h3 { margin: 0; font-size: 21px; font-weight: 700; letter-spacing: -0.01em; }
+.generico p { margin: 0; max-width: 300px; font-size: 13.5px; line-height: 1.5; color: rgba(255, 255, 255, 0.58); }
+
+.generico__badge {
+  margin-top: 10px;
+  padding: 5px 12px 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  box-shadow: inset 0 0 0 0.5px rgba(255, 255, 255, 0.16);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+/* ==========================================================================
+   Tableta / compu
+   ========================================================================== */
+@container pantalla (min-width: 760px) and (min-height: 560px) {
+  .ajustes { padding-top: 26px; }
+  .ajustes__inner { gap: 16px; }
+  .ajustes__account { padding: 16px 18px; }
+  .ajustes__avatar { width: 56px; height: 56px; font-size: 29px; }
+  .contacto__card { padding: 28px 24px 22px; }
+  .musica__cover { width: 240px; }
+  .musica__titulo { font-size: 21px; }
+  .generico__icon { width: 92px; height: 92px; }
+  .generico h3 { font-size: 23px; }
+}
+
+/* ==========================================================================
+   Celular horizontal
+   ========================================================================== */
+@container pantalla (max-height: 500px) and (min-width: 600px) {
+  .ajustes { padding: 8px 14px 16px; }
+  .ajustes__inner { max-width: 100%; gap: 10px; display: grid; grid-template-columns: 1fr 1fr; align-items: start; }
+  .ajustes__account { grid-column: 1 / -1; padding: 8px 12px; }
+  .ajustes__avatar { width: 40px; height: 40px; font-size: 21px; }
+  .ajustes__group h4 { padding-top: 7px; }
+  .ajustes__row { padding: 7px 12px 8px; }
+  .ajustes__action { padding: 8px 12px; }
+  .ajustes__foot { grid-column: 1 / -1; margin: 0; }
+
+  .contacto { padding: 8px 14px; }
+  .contacto__card { max-width: 520px; padding: 12px 16px; display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 4px 14px; text-align: left; }
+  .contacto__avatar { grid-row: 1 / 3; width: 62px; height: 62px; font-size: 32px; }
+  .contacto__card h3 { margin: 0; font-size: 18px; }
+  .contacto__rol { margin: -6px 0 0; }
+  .contacto__datos { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .contacto__acciones { grid-column: 1 / -1; }
+
+  .musica { padding: 8px 18px; }
+  .musica__card { max-width: 100%; display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto auto auto auto; column-gap: 20px; align-items: center; text-align: left; }
+  .musica__cover { grid-row: 1 / 5; width: 124px; margin: 0; }
+  .musica__titulo { margin: 0; font-size: 17px; }
+  .musica__artista { margin: -6px 0 0; }
+  .musica__progreso { margin-top: 0; }
+  .musica__controles { margin-top: 0; justify-content: flex-start; gap: 14px; }
+  .musica__btn { width: 36px; height: 36px; }
+  .musica__btn--play { width: 50px; height: 50px; }
+
+  .acerca { justify-content: flex-start; padding: 10px 18px 16px; }
+  .acerca__logo { width: 36px; margin-bottom: 6px; }
+  .acerca h3 { font-size: 19px; }
+  .acerca__ver { margin-bottom: 8px; }
+  .acerca__specs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 640px; margin-bottom: 8px; }
+  .acerca__spec { flex-direction: column; gap: 2px; padding: 6px 8px; text-align: center; }
+  .acerca__spec strong { text-align: center; }
+
+  .generico { justify-content: flex-start; padding: 12px 16px; }
+  .generico__icon { width: 52px; height: 52px; margin-bottom: 2px; }
+  .generico h3 { font-size: 18px; }
+  .generico p { font-size: 12.5px; }
+  .generico__badge { margin-top: 4px; }
+}

@@ -1,0 +1,1212 @@
+/* ==========================================================================
+   macOS Móvil · Base, marco de teléfono, arranque e inicio de sesión
+   ========================================================================== */
+
+/* ---------- Variables y base ---------- */
+:root {
+  --font-sans: "SF Pro Display", "SF Pro Text", -apple-system, BlinkMacSystemFont,
+    "Segoe UI Variable Display", "Segoe UI", Inter, Roboto, system-ui, sans-serif;
+
+  --text-primary: #f7f9ff;
+  --text-secondary: #b3bfdf;
+  --text-muted: #98a4c8;
+
+  --accent: #1888ff;
+  --accent-bright: #45a8ff;
+  --accent-deep: #0a64f5;
+  --danger: #ff758c;
+
+  --glass-border: rgba(176, 198, 255, 0.18);
+  --glass-border-strong: rgba(186, 210, 255, 0.28);
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  height: 100%;
+  background: #04060f;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(60% 60% at 50% 30%, #101a36 0%, transparent 70%),
+    radial-gradient(50% 50% at 80% 90%, #1a1140 0%, transparent 70%),
+    #04060f;
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.4;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  overscroll-behavior: none;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+::selection {
+  background: rgba(52, 143, 255, 0.45);
+  color: #fff;
+}
+
+.sr-only {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.sprite {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+/* ==========================================================================
+   Marco: en el celular ocupa toda la pantalla; en compu/tablet es un teléfono
+   ========================================================================== */
+.marco {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.pantalla {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #02040e;
+  isolation: isolate;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+  container-type: size;
+  container-name: pantalla;
+}
+
+/* En iPhone parado se gira TODA la app (arranque, creacion, login y escritorio)
+   para que se use acostado, en horizontal. */
+.pantalla.es-girada {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100vh;
+  width: 100dvh;
+  height: 100vw;
+  height: 100dvw;
+  transform: translate(-50%, -50%) rotate(90deg);
+  transform-origin: center;
+}
+
+/* En compu/tablet la app ocupa toda la ventana (se ve como una Mac real). */
+
+/* ==========================================================================
+   Fondo de pantalla
+   ========================================================================== */
+.wallpaper {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  background:
+    radial-gradient(110% 70% at 18% 0%, #0a3bd4 0%, rgba(7, 34, 140, 0.55) 32%, transparent 62%),
+    radial-gradient(100% 60% at 100% 100%, #3a22c9 0%, rgba(25, 22, 110, 0.6) 36%, transparent 66%),
+    linear-gradient(165deg, #050b2a 0%, #03071d 46%, #04071b 100%);
+}
+
+.wallpaper__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 50%;
+  pointer-events: none;
+}
+
+.wallpaper__vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(125% 95% at 50% 42%, transparent 38%, rgba(2, 5, 22, 0.42) 100%),
+    linear-gradient(180deg, rgba(2, 4, 18, 0.1) 0%, rgba(2, 4, 18, 0.02) 42%, rgba(2, 4, 18, 0.34) 100%);
+}
+
+.wallpaper__grain {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.08;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+}
+
+/* ==========================================================================
+   Contenedor del sistema
+   ========================================================================== */
+.sistema {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.sistema > section,
+.sistema > .boot-screen {
+  position: absolute;
+  inset: 0;
+}
+
+/* ==========================================================================
+   1 · Pantalla de arranque (Apple + barra de progreso)
+   ========================================================================== */
+.boot-screen {
+  z-index: 60;
+  display: grid;
+  place-items: center;
+  background: #000;
+  transition: opacity 0.45s ease;
+}
+
+.boot-screen.is-leaving {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.boot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform: translateY(-4%);
+}
+
+.boot__logo {
+  width: clamp(66px, 23cqw, 88px);
+  height: auto;
+  aspect-ratio: 384 / 512;
+  color: #f5f5f7;
+  filter: drop-shadow(0 0 22px rgba(255, 255, 255, 0.12));
+  animation: bootLogoIn 0.9s var(--ease-out) both;
+}
+
+@keyframes bootLogoIn {
+  from { opacity: 0; transform: scale(0.94); }
+  to   { opacity: 1; transform: none; }
+}
+
+.boot__bar {
+  position: relative;
+  width: clamp(190px, 56cqw, 236px);
+  height: 6px;
+  margin-top: clamp(64px, 15cqh, 108px);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.24);
+  overflow: hidden;
+  opacity: 0;
+  animation: bootBarIn 0.5s 0.35s ease both;
+}
+
+@keyframes bootBarIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to   { opacity: 1; transform: none; }
+}
+
+.boot__fill {
+  display: block;
+  width: 0%;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(180deg, #ffffff 0%, #e9e9ee 100%);
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.35);
+  transition: width 0.28s ease;
+}
+
+/* ==========================================================================
+   2 · Pantalla de inicio de sesión
+   ========================================================================== */
+.lock-screen {
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding:
+    calc(env(safe-area-inset-top, 0px) + 10px)
+    clamp(12px, 3.4cqw, 18px)
+    calc(env(safe-area-inset-bottom, 0px) + 14px);
+  overflow: hidden;
+}
+
+/* Durante la creación de cuenta el fondo es negro. */
+.lock-screen.es-creacion {
+  background: #000000;
+}
+
+/* Indicador de pasos (2 puntos arriba en el centro, solo al crear cuenta) */
+.pasos {
+  position: absolute;
+  top: calc(env(safe-area-inset-top, 0px) + 22px);
+  left: 50%;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.pasos__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.26);
+  transition:
+    background 0.25s ease,
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.pasos__dot.is-active {
+  background: #0a84ff;
+  transform: scale(1.35);
+  box-shadow: 0 0 10px rgba(10, 132, 255, 0.85);
+}
+
+.lock-layout {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  row-gap: clamp(12px, 1.9cqh, 22px);
+  width: 100%;
+  max-width: 430px;
+  height: 100%;
+}
+
+/* ---------- Perfil ---------- */
+.profile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  min-width: 0;
+  animation: profileIn 0.85s var(--ease-out) both;
+}
+
+.avatar {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: clamp(104px, 17cqh, 150px);
+  aspect-ratio: 1;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  flex: none;
+  -webkit-appearance: none;
+  appearance: none;
+  background:
+    radial-gradient(120% 95% at 28% 16%, rgba(255, 255, 255, 0.42) 0%, rgba(255, 255, 255, 0) 48%),
+    linear-gradient(155deg, var(--avatar-a, #3b9dff) 0%, var(--avatar-b, #0a4fd6) 100%);
+  color: #ffffff;
+  font-family: inherit;
+  overflow: hidden;
+  cursor: default;
+  touch-action: manipulation;
+  box-shadow:
+    0 0 0 3px rgba(255, 255, 255, 0.18),
+    0 18px 46px rgba(0, 14, 70, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.4);
+  filter: drop-shadow(0 0 24px rgba(30, 116, 255, 0.28));
+  transition:
+    transform 0.2s var(--ease-out),
+    box-shadow 0.25s ease,
+    filter 0.25s ease;
+}
+
+.avatar:disabled {
+  opacity: 1;
+  cursor: default;
+}
+
+.avatar__letter {
+  display: block;
+  font-size: clamp(50px, 8.8cqh, 76px);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  text-shadow: 0 4px 18px rgba(0, 10, 50, 0.35);
+  transform: translateY(-2%);
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.avatar.is-editable {
+  cursor: grab;
+  touch-action: none;
+}
+
+.avatar.is-editable:active,
+.avatar.is-dragging {
+  cursor: grabbing;
+  transform: scale(0.97);
+}
+
+.avatar:focus-visible {
+  outline: 2px solid #9bd5ff;
+  outline-offset: 4px;
+}
+
+/* Carrusel de la foto: dos avatares a la izquierda (chico y mediano)
+   y dos a la derecha (mediano y chico), alrededor del avatar central. */
+.avatar-carrusel {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(6px, 1.2cqh, 14px);
+  width: max-content;
+}
+
+.avatar-carrusel .avatar--preview {
+  width: clamp(54px, 12cqh, 92px);
+  flex: none;
+}
+
+.avatar-carrusel .avatar--preview[data-lado="-1"],
+.avatar-carrusel .avatar--preview[data-lado="1"] {
+  width: clamp(64px, 14cqh, 108px);
+}
+
+.avatar-carrusel .avatar--preview .avatar__letter {
+  font-size: clamp(26px, 6.5cqh, 44px);
+}
+
+.avatar-carrusel.sin-nadie {
+  display: none;
+}
+
+.avatar-hint {
+  margin: 10px 0 0;
+  font-size: 12.5px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  color: var(--text-secondary);
+  text-align: center;
+  text-shadow: 0 1px 12px rgba(0, 8, 44, 0.6);
+}
+
+.profile__name {
+  position: relative;
+  z-index: 2;
+  margin: clamp(8px, 1.3cqh, 12px) 0 0;
+  padding: 0 8px;
+  font-size: clamp(23px, 3.5cqh, 31px);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+  color: var(--text-primary);
+  text-align: center;
+  text-shadow: 0 2px 20px rgba(0, 8, 44, 0.65);
+}
+
+.profile__name.is-placeholder {
+  color: rgba(179, 191, 223, 0.55);
+  font-weight: 600;
+}
+
+/* ---------- Campos de nombre y PIN ---------- */
+.login-form {
+  width: 100%;
+  max-width: 344px;
+  margin-top: clamp(14px, 2.1cqh, 24px);
+}
+
+.field {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: clamp(46px, 6.1cqh, 56px);
+  padding: 0 16px 0 18px;
+  border: 1px solid var(--glass-border);
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(34, 46, 84, 0.56) 0%, rgba(15, 23, 52, 0.64) 100%);
+  box-shadow:
+    0 14px 34px rgba(0, 5, 26, 0.34),
+    inset 0 1px 0 rgba(255, 255, 255, 0.13),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.22);
+  -webkit-backdrop-filter: blur(24px) saturate(135%);
+  backdrop-filter: blur(24px) saturate(135%);
+  transition:
+    border-color 0.25s ease,
+    box-shadow 0.25s ease,
+    background 0.25s ease;
+}
+
+.field + .field {
+  margin-top: 10px;
+}
+
+.field--pass {
+  padding-right: 7px;
+}
+
+.field__icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  color: rgba(190, 206, 246, 0.72);
+  transition: color 0.25s ease;
+}
+
+.field__icon svg {
+  width: 21px;
+  height: 21px;
+  display: block;
+}
+
+.field.is-active {
+  border-color: rgba(112, 181, 255, 0.78);
+  background: linear-gradient(180deg, rgba(38, 52, 94, 0.64) 0%, rgba(17, 26, 58, 0.7) 100%);
+  box-shadow:
+    0 14px 38px rgba(0, 5, 26, 0.4),
+    0 0 0 4px rgba(38, 132, 255, 0.17),
+    0 0 28px rgba(28, 122, 255, 0.17),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16);
+}
+
+.field.is-active .field__icon {
+  color: #8ecbff;
+}
+
+.field.is-error {
+  border-color: rgba(255, 117, 140, 0.8);
+  box-shadow:
+    0 14px 38px rgba(0, 5, 26, 0.4),
+    0 0 0 4px rgba(255, 88, 118, 0.14),
+    0 0 30px rgba(255, 76, 110, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  animation: shake 0.42s cubic-bezier(0.36, 0.07, 0.19, 0.97);
+}
+
+@keyframes shake {
+  10%, 90% { transform: translateX(-2px); }
+  20%, 80% { transform: translateX(4px); }
+  30%, 50%, 70% { transform: translateX(-7px); }
+  40%, 60% { transform: translateX(7px); }
+}
+
+.field__input,
+.password-field__input {
+  flex: 1 1 auto;
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--text-primary);
+  font-size: 18px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  caret-color: transparent;
+  cursor: default;
+  text-overflow: ellipsis;
+}
+
+.field__input::placeholder,
+.password-field__input::placeholder {
+  color: var(--text-muted);
+  opacity: 0.92;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+}
+
+.password-field__input {
+  padding-right: 4px;
+  font-size: 17px;
+  font-weight: 450;
+}
+
+.password-field__input.has-value {
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.field__input::-ms-reveal,
+.field__input::-ms-clear,
+.password-field__input::-ms-reveal,
+.password-field__input::-ms-clear {
+  display: none;
+}
+
+.password-field__submit {
+  position: relative;
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: clamp(36px, 5cqh, 42px);
+  height: clamp(36px, 5cqh, 42px);
+  padding: 0;
+  border: 1px solid rgba(192, 208, 255, 0.15);
+  border-radius: 50%;
+  background: rgba(132, 148, 196, 0.2);
+  color: #b9c5e6;
+  cursor: pointer;
+  transition:
+    background 0.22s ease,
+    color 0.22s ease,
+    transform 0.16s ease,
+    box-shadow 0.22s ease,
+    border-color 0.22s ease,
+    opacity 0.2s ease;
+}
+
+.password-field__submit .icon-arrow {
+  width: 20px;
+  height: 20px;
+  transition: transform 0.22s var(--ease-out), opacity 0.18s ease;
+}
+
+.password-field__submit .spinner {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  border: 2px solid rgba(255, 255, 255, 0.28);
+  border-top-color: #ffffff;
+  border-radius: 50%;
+  opacity: 0;
+  animation: spin 0.75s linear infinite;
+}
+
+.password-field__submit.is-loading .icon-arrow {
+  opacity: 0;
+}
+
+.password-field__submit.is-loading .spinner {
+  opacity: 1;
+}
+
+.password-field__submit:disabled {
+  cursor: default;
+  opacity: 0.5;
+}
+
+.password-field__submit:focus-visible {
+  outline: 2px solid #9bd5ff;
+  outline-offset: 2px;
+}
+
+@media (hover: hover) {
+  .password-field__submit:not(:disabled):hover {
+    border-color: rgba(160, 215, 255, 0.65);
+    background: linear-gradient(180deg, #3a9dff 0%, #117bff 100%);
+    color: #ffffff;
+    box-shadow: 0 6px 18px rgba(15, 120, 255, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.34);
+  }
+
+  .password-field__submit:not(:disabled):hover .icon-arrow {
+    transform: translateX(2px);
+  }
+}
+
+.password-field__submit:not(:disabled):active {
+  transform: scale(0.93);
+}
+
+/* Durante la creación de cuenta la flecha también es azul. */
+.lock-screen.es-creacion .password-field__submit:not(:disabled) {
+  border-color: rgba(160, 215, 255, 0.65);
+  background: linear-gradient(180deg, #3a9dff 0%, #117bff 100%);
+  color: #ffffff;
+  box-shadow: 0 6px 18px rgba(15, 120, 255, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.34);
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.form-message {
+  min-height: 18px;
+  margin: 8px 14px 0;
+  color: var(--danger);
+  font-size: clamp(12px, 1.7cqh, 13.5px);
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: 0.005em;
+  text-align: center;
+  text-shadow: 0 1px 12px rgba(2, 5, 22, 0.7);
+  opacity: 0;
+  transform: translateY(-3px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.form-message.has-text {
+  opacity: 1;
+  transform: none;
+}
+
+.form-message[data-type="info"] {
+  color: #a9cbff;
+}
+
+/* ---------- Teclado en pantalla (estilo iOS) ---------- */
+.keyboard-area {
+  width: 100%;
+  max-width: 664px;
+  min-width: 0;
+  flex: none;
+}
+
+.keyboard-panel {
+  position: relative;
+  width: 100%;
+  padding: clamp(7px, 1.35cqh, 12px);
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  border-radius: clamp(16px, 2.8cqw, 22px);
+  background:
+    linear-gradient(180deg, rgba(62, 66, 86, 0.6) 0%, rgba(37, 41, 59, 0.66) 100%);
+  box-shadow:
+    0 26px 64px rgba(0, 5, 28, 0.46),
+    0 8px 22px rgba(0, 5, 28, 0.26),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  -webkit-backdrop-filter: blur(40px) saturate(160%);
+  backdrop-filter: blur(40px) saturate(160%);
+  animation: panelIn 0.85s 0.06s var(--ease-out) both;
+}
+
+.keyboard {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(5px, 0.85cqh, 8px);
+  transition: opacity 0.2s ease, filter 0.2s ease;
+}
+
+.keyboard-panel.is-busy .keyboard {
+  opacity: 0.6;
+  filter: saturate(0.8);
+  pointer-events: none;
+}
+
+.keyboard-panel.is-locked .keyboard {
+  opacity: 0.42;
+  filter: grayscale(0.3) saturate(0.7);
+  pointer-events: none;
+}
+
+.keyboard__row {
+  display: grid;
+  gap: clamp(4px, 1.3cqw, 6px);
+  min-width: 0;
+}
+
+.keyboard__row--full {
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+}
+
+.keyboard__row--shift {
+  grid-template-columns: 1.24fr repeat(8, minmax(0, 1fr)) 1.24fr;
+}
+
+.keyboard__row--space {
+  grid-template-columns: 1.35fr 2.85fr 1.55fr;
+}
+
+.key {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  min-width: 0;
+  height: clamp(40px, 5.5cqh, 56px);
+  margin: 0;
+  padding: 0 2px;
+  border: 0;
+  border-radius: clamp(6px, 1.8cqw, 9px);
+  background: rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+  font-size: clamp(18px, 2.65cqh, 25px);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.005em;
+  text-align: center;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+  box-shadow: inset 0 0.5px 0 rgba(255, 255, 255, 0.1);
+  transition:
+    background 0.12s ease,
+    transform 0.08s ease,
+    color 0.12s ease,
+    opacity 0.12s ease;
+}
+
+.key:focus-visible {
+  z-index: 1;
+  outline: 2px solid rgba(130, 198, 255, 0.95);
+  outline-offset: -2px;
+}
+
+@media (hover: hover) {
+  .key:not(:disabled):hover {
+    background: rgba(255, 255, 255, 0.3);
+  }
+}
+
+.key:not(:disabled):active,
+.key.is-pressed {
+  transform: scale(0.965);
+  background: rgba(255, 255, 255, 0.44);
+  color: #ffffff;
+  box-shadow: none;
+}
+
+.key:disabled {
+  cursor: default;
+}
+
+.key--modifier {
+  padding: 0;
+}
+
+.key--modifier svg {
+  width: clamp(19px, 2.7cqh, 26px);
+  height: clamp(19px, 2.7cqh, 26px);
+  display: block;
+}
+
+.key--modifier:not(.key--backspace) svg,
+.key--backspace svg {
+  color: rgba(255, 255, 255, 0.95);
+}
+
+/* Shift activo: tecla blanca con ícono oscuro, como en iOS. */
+.key.key--shift.is-active {
+  background: #f5f5f7;
+  color: #1c1c1e;
+  box-shadow: inset 0 0.5px 0 rgba(255, 255, 255, 0.9);
+}
+
+.key.key--shift.is-active svg {
+  color: #1c1c1e;
+}
+
+@media (hover: hover) {
+  .key--shift.is-active:not(:disabled):hover {
+    background: #ffffff;
+  }
+}
+
+.key--shift.is-active:not(:disabled):active,
+.key--shift.is-active.is-pressed {
+  background: #e4e4e9;
+  color: #1c1c1e;
+}
+
+.key--toggle {
+  font-size: clamp(13px, 2cqh, 19px);
+  letter-spacing: 0;
+}
+
+.key--layer {
+  background: rgba(14, 18, 32, 0.36);
+  color: #ffffff;
+  font-size: clamp(14px, 2.05cqh, 20px);
+  letter-spacing: 0;
+}
+
+.key--space {
+  background: rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+  font-size: clamp(13px, 1.95cqh, 19px);
+  letter-spacing: 0;
+}
+
+@media (hover: hover) {
+  .key--layer:not(:disabled):hover {
+    background: rgba(14, 18, 32, 0.48);
+  }
+
+  .key--space:not(:disabled):hover {
+    background: rgba(255, 255, 255, 0.3);
+  }
+}
+
+.key--layer:not(:disabled):active,
+.key--layer.is-pressed {
+  background: rgba(14, 18, 32, 0.56);
+}
+
+.key--space:not(:disabled):active,
+.key--space.is-pressed {
+  background: rgba(255, 255, 255, 0.44);
+}
+
+.key--accept {
+  background: #0a84ff;
+  color: #ffffff;
+  font-size: clamp(15px, 2.15cqh, 21px);
+  font-weight: 600;
+  letter-spacing: 0;
+  box-shadow:
+    0 2px 10px rgba(10, 132, 255, 0.24),
+    inset 0 0.5px 0 rgba(255, 255, 255, 0.22);
+}
+
+@media (hover: hover) {
+  .key--accept:not(:disabled):hover {
+    background: #1c90ff;
+  }
+}
+
+.key--accept:not(:disabled):active,
+.key--accept.is-pressed {
+  background: #0071e3;
+  box-shadow: inset 0 1px 2px rgba(0, 40, 110, 0.25);
+}
+
+/* ---------- Animaciones de entrada / salida ---------- */
+@keyframes profileIn {
+  from { opacity: 0; transform: translateY(16px) scale(0.985); }
+  to   { opacity: 1; transform: none; }
+}
+
+@keyframes panelIn {
+  from { opacity: 0; transform: translateY(20px) scale(0.98); }
+  to   { opacity: 1; transform: none; }
+}
+
+.lock-screen.is-leaving .profile {
+  animation: profileOut 0.4s cubic-bezier(0.4, 0, 1, 1) forwards;
+}
+
+.lock-screen.is-leaving .keyboard-panel {
+  animation: panelOut 0.42s cubic-bezier(0.4, 0, 1, 1) forwards;
+}
+
+@keyframes profileOut {
+  to { opacity: 0; transform: translateY(-16px) scale(0.975); filter: blur(6px); }
+}
+
+@keyframes panelOut {
+  to { opacity: 0; transform: translateY(18px) scale(0.97); filter: blur(8px); }
+}
+
+/* ==========================================================================
+   Ajustes por tamaño del teléfono (container queries sobre .pantalla)
+   ========================================================================== */
+@container pantalla (max-height: 690px) {
+  .avatar {
+    width: clamp(82px, 14.5cqh, 112px);
+  }
+
+  .lock-layout {
+    row-gap: 10px;
+  }
+
+  .profile__name {
+    margin-top: -11px;
+    font-size: 22px;
+  }
+
+  .login-form {
+    margin-top: 10px;
+  }
+
+  .field {
+    height: 44px;
+  }
+
+  .field + .field {
+    margin-top: 8px;
+  }
+
+  .key {
+    height: clamp(37px, 5.4cqh, 44px);
+    font-size: 18px;
+  }
+
+  .form-message {
+    margin-top: 6px;
+    min-height: 16px;
+  }
+}
+
+@container pantalla (max-width: 345px) {
+  .lock-screen {
+    padding-left: 9px;
+    padding-right: 9px;
+  }
+
+  .keyboard-panel {
+    padding: 6px;
+    border-radius: 15px;
+  }
+
+  .keyboard__row {
+    gap: 4px;
+  }
+
+  .key {
+    font-size: 16.5px;
+    border-radius: 6px;
+  }
+
+  .key--toggle {
+    font-size: 12px;
+  }
+
+  .key--layer,
+  .key--space {
+    font-size: 12.5px;
+  }
+
+  .key--accept {
+    font-size: 13.5px;
+  }
+
+  .key--modifier svg {
+    width: 18px;
+    height: 18px;
+  }
+}
+
+/* ==========================================================================
+   Ingreso en horizontal (como en lock-inicial.jpg)
+   Izquierda: avatar, nombre, campo de contraseña y lo que se escribe.
+   Derecha: el teclado (sin nada arriba). En iPhone parado la pantalla gira 90°
+   (Safari de iPhone no permite bloquear la orientación) y se usa acostado.
+   ========================================================================== */
+/* Las medidas usan cqw/cqh (tamaño real de .pantalla): en iPhone parado
+   .pantalla se gira 90°, así que vw/vh no servirían (apuntan al viewport
+   vertical) y el diseño quedaría con tamaños que no corresponden. */
+.lock-screen.es-horizontal {
+  padding:
+    calc(env(safe-area-inset-top, 0px) + 8px)
+    clamp(10px, 2.4cqw, 22px)
+    calc(env(safe-area-inset-bottom, 0px) + 8px);
+}
+
+.lock-screen.es-horizontal .lock-layout {
+  display: grid;
+  grid-template-columns: minmax(170px, 0.9fr) minmax(0, 1.1fr);
+  grid-template-rows: auto auto auto auto;
+  grid-template-areas:
+    "avatar teclado"
+    "pista teclado"
+    "nombre teclado"
+    "form teclado";
+  align-content: center;
+  align-items: center;
+  justify-items: center;
+  column-gap: clamp(14px, 3.2cqw, 40px);
+  row-gap: 0;
+  width: 100%;
+  max-width: 920px;
+  height: 100%;
+}
+
+.lock-screen.es-horizontal .profile {
+  display: contents;
+}
+
+.lock-screen.es-horizontal .pasos {
+  top: calc(env(safe-area-inset-top, 0px) + 8px);
+}
+
+.lock-screen.es-horizontal .avatar {
+  grid-area: avatar;
+  align-self: end;
+  justify-self: center;
+  width: clamp(86px, 26cqh, 118px);
+}
+
+.lock-screen.es-horizontal .avatar-carrusel {
+  grid-area: avatar;
+  align-self: end;
+  justify-self: center;
+}
+
+.lock-screen.es-horizontal .avatar-hint {
+  grid-area: pista;
+  align-self: center;
+  justify-self: center;
+  max-width: 100%;
+  margin: 5px 0 0;
+  font-size: clamp(10.5px, 2.6cqh, 12.5px);
+  line-height: 1.2;
+}
+
+.lock-screen.es-horizontal .profile__name {
+  grid-area: nombre;
+  align-self: center;
+  justify-self: center;
+  margin: 0;
+  font-size: clamp(18px, 4.6cqh, 23px);
+}
+
+.lock-screen.es-horizontal .login-form {
+  grid-area: form;
+  align-self: center;
+  justify-self: center;
+  width: 100%;
+  max-width: min(100%, 270px);
+  margin: 9px 0 0;
+}
+
+.lock-screen.es-horizontal .field {
+  height: 42px;
+  padding-left: 14px;
+  padding-right: 13px;
+}
+
+.lock-screen.es-horizontal .field--pass {
+  padding-right: 5px;
+}
+
+.lock-screen.es-horizontal .field + .field {
+  margin-top: 0;
+}
+
+.lock-screen.es-horizontal .field__input,
+.lock-screen.es-horizontal .password-field__input {
+  font-size: 15px;
+}
+
+.lock-screen.es-horizontal .password-field__input.has-value {
+  font-size: 15px;
+}
+
+.lock-screen.es-horizontal .password-field__submit {
+  width: 32px;
+  height: 32px;
+}
+
+.lock-screen.es-horizontal .password-field__submit .icon-arrow {
+  width: 16px;
+  height: 16px;
+}
+
+.lock-screen.es-horizontal .form-message {
+  margin: 3px 4px 0;
+  min-height: 15px;
+  font-size: 11.5px;
+  text-align: center;
+}
+
+.lock-screen.es-horizontal .keyboard-area {
+  grid-area: teclado;
+  align-self: center;
+  justify-self: center;
+  width: 100%;
+  max-width: none;
+}
+
+.lock-screen.es-horizontal .keyboard-panel {
+  padding: 7px;
+  border-radius: 16px;
+}
+
+.lock-screen.es-horizontal .keyboard {
+  gap: 5px;
+}
+
+.lock-screen.es-horizontal .keyboard__row {
+  gap: 5px;
+}
+
+.lock-screen.es-horizontal .key {
+  height: 38px;
+  font-size: 16.5px;
+  border-radius: 7px;
+}
+
+.lock-screen.es-horizontal .key--toggle {
+  font-size: 12.5px;
+}
+
+.lock-screen.es-horizontal .key--layer,
+.lock-screen.es-horizontal .key--space {
+  font-size: 13px;
+}
+
+.lock-screen.es-horizontal .key--accept {
+  font-size: 13.5px;
+}
+
+.lock-screen.es-horizontal .key--modifier svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* En un celular muy chico (o girado con poca altura), achica un poco más
+   el teclado horizontal. */
+@container pantalla (max-height: 380px) {
+  .lock-screen.es-horizontal .key {
+    height: 34px;
+    font-size: 15px;
+  }
+
+  .lock-screen.es-horizontal .avatar {
+    width: 62px;
+  }
+
+  .lock-screen.es-horizontal .field {
+    height: 38px;
+  }
+}
+
+/* ==========================================================================
+   Accesibilidad: movimiento reducido
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

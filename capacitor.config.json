@@ -1,0 +1,9 @@
+{
+  "appId": "com.benjamin.macos",
+  "appName": "macOS",
+  "webDir": "www",
+  "ios": {
+    "backgroundColor": "#000000",
+    "navigation": "none"
+  }
+}
