@@ -2,27 +2,56 @@ name: iOS (IPA sin firmar)
 
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
 
 jobs:
   build-ipa:
-    runs-on: macos-latest
+    runs-on: macos-15
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - name: Descargar repositorio
+        uses: actions/checkout@v5
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v5
         with:
-          node-version: 20
-      - run: npm install
-      - run: npx cap add ios
-      - run: npx cap sync ios
-      - name: Build de la app
+          node-version: 22
+
+      - name: Instalar dependencias
         run: |
-          cd ios
-          xcodebuild -project "macOS Móvil.xcodeproj" -scheme "macOS Móvil" -configuration Release -sdk iphoneos CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO build
-          mkdir -p build
-          cp -R build/Release-iphoneos/macOS\ Móvil.app build/
-          cd build
-          zip -r ../macOS\ Móvil.ipa "macOS\ Móvil.app"
-      - uses: actions/upload-artifact@v4
+          npm install
+          npm install @capacitor/ios@^6
+
+      - name: Crear proyecto iOS
+        run: npx cap add ios
+
+      - name: Sincronizar Capacitor
+        run: npx cap sync ios
+
+      - name: Compilar aplicación
+        run: |
+          xcodebuild \
+            -project ios/App/App.xcodeproj \
+            -scheme App \
+            -configuration Release \
+            -sdk iphoneos \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            build
+
+      - name: Empaquetar IPA
+        run: |
+          mkdir -p Payload
+          cp -R build/Build/Products/Release-iphoneos/App.app Payload/
+          /usr/bin/zip -r MacOS-IPA.ipa Payload
+
+      - name: Subir IPA
+        uses: actions/upload-artifact@v4
         with:
-          name: IPA
-          path: macOS\ Móvil.ipa
+          name: MacOS-IPA-sin-firmar
+          path: MacOS-IPA.ipa
+          if-no-files-found: error
