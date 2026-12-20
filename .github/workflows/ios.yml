@@ -1,57 +1,73 @@
+```yaml
 name: iOS (IPA sin firmar)
 
 on:
   workflow_dispatch:
   push:
-    branches: [main]
+    branches:
+      - main
 
 permissions:
   contents: read
 
 jobs:
   build-ipa:
+    name: Compilar IPA
     runs-on: macos-15
+
     steps:
+      # 1. Descargar el repositorio
       - name: Descargar repositorio
         uses: actions/checkout@v5
 
+      # 2. Configurar Node.js
       - name: Configurar Node.js
         uses: actions/setup-node@v5
         with:
           node-version: 22
+          cache: npm
 
+      # 3. Instalar dependencias
       - name: Instalar dependencias
         run: |
           npm install
           npm install @capacitor/ios@^6
 
+      # 4. Crear el proyecto nativo de iOS
       - name: Crear proyecto iOS
         run: npx cap add ios
 
+      # 5. Sincronizar archivos y dependencias
       - name: Sincronizar Capacitor
         run: npx cap sync ios
 
+      # 6. Compilar con Xcode
       - name: Compilar aplicación
         run: |
           xcodebuild \
-            -project ios/App/App.xcodeproj \
+            -workspace ios/App/App.xcworkspace \
             -scheme App \
             -configuration Release \
             -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
             -derivedDataPath build \
             CODE_SIGNING_ALLOWED=NO \
             CODE_SIGNING_REQUIRED=NO \
             build
 
+      # 7. Crear el archivo IPA
       - name: Empaquetar IPA
         run: |
           mkdir -p Payload
           cp -R build/Build/Products/Release-iphoneos/App.app Payload/
           /usr/bin/zip -r MacOS-IPA.ipa Payload
 
+      # 8. Publicar el IPA como artefacto
       - name: Subir IPA
         uses: actions/upload-artifact@v4
         with:
           name: MacOS-IPA-sin-firmar
           path: MacOS-IPA.ipa
           if-no-files-found: error
+          retention-days: 14
+```
