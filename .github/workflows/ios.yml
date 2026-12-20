@@ -1,0 +1,28 @@
+name: iOS (IPA sin firmar)
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build-ipa:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm install
+      - run: npx cap add ios
+      - run: npx cap sync ios
+      - name: Build de la app
+        run: |
+          cd ios
+          xcodebuild -project "macOS Móvil.xcodeproj" -scheme "macOS Móvil" -configuration Release -sdk iphoneos CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO build
+          mkdir -p build
+          cp -R build/Release-iphoneos/macOS\ Móvil.app build/
+          cd build
+          zip -r ../macOS\ Móvil.ipa "macOS\ Móvil.app"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: IPA
+          path: macOS\ Móvil.ipa
