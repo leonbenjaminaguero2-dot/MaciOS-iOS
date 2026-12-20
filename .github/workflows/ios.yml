@@ -24,7 +24,6 @@ jobs:
         uses: actions/setup-node@v5
         with:
           node-version: 22
-          cache: npm
 
       # 3. Instalar dependencias
       - name: Instalar dependencias
@@ -36,11 +35,19 @@ jobs:
       - name: Crear proyecto iOS
         run: npx cap add ios
 
-      # 5. Sincronizar archivos y dependencias
+      # 5. Sincronizar Capacitor
       - name: Sincronizar Capacitor
         run: npx cap sync ios
 
-      # 6. Compilar con Xcode
+      # 6. Verificar que exista el Workspace
+      - name: Verificar proyecto Xcode
+        run: |
+          test -d ios/App/App.xcworkspace || {
+            echo "ERROR: No se encontró App.xcworkspace"
+            exit 1
+          }
+
+      # 7. Compilar aplicación
       - name: Compilar aplicación
         run: |
           xcodebuild \
@@ -54,14 +61,21 @@ jobs:
             CODE_SIGNING_REQUIRED=NO \
             build
 
-      # 7. Crear el archivo IPA
+      # 8. Verificar y empaquetar IPA
       - name: Empaquetar IPA
         run: |
-          mkdir -p Payload
-          cp -R build/Build/Products/Release-iphoneos/App.app Payload/
-          /usr/bin/zip -r MacOS-IPA.ipa Payload
+          APP_PATH="build/Build/Products/Release-iphoneos/App.app"
 
-      # 8. Publicar el IPA como artefacto
+          if [ ! -d "$APP_PATH" ]; then
+            echo "ERROR: No se encontró App.app"
+            exit 1
+          fi
+
+          mkdir -p Payload
+          cp -R "$APP_PATH" Payload/
+          /usr/bin/zip -qry MacOS-IPA.ipa Payload
+
+      # 9. Publicar IPA
       - name: Subir IPA
         uses: actions/upload-artifact@v4
         with:
